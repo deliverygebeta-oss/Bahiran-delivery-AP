@@ -1,11 +1,11 @@
 {
-  "expo": {
-    "name": "Ethiopian_Recipe_Share",
+      "expo": {
+        "name": "Ethiopian_Recipe_Share",
     "slug": "Ethiopian_Recipe_Share",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "ethiopianrecipeshare",
+    "scheme": "bahirandelivery",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -18,7 +18,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#663104"
       },
       "edgeToEdgeEnabled": true,
       "permissions": [
@@ -32,14 +32,14 @@
     "web": {
       "bundler": "metro",
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/icon.png"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
+          "image": "./assets/images/icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
@@ -48,7 +48,7 @@
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "Allow Gebeta to use your location to show nearby restaurants and calculate delivery distances."
+          "locationAlwaysAndWhenInUsePermission": "Allow Bahiran to use your location to show nearby restaurants and calculate delivery distances."
         }
       ]
     ],
@@ -58,7 +58,7 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "200e7024-25db-4656-a0cd-f014953371c9"
+        "projectId": "18449a7c-5d7d-4904-b43c-8b3d9a73a7d4"
       }
     }
   }
