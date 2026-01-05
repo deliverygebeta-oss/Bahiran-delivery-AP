@@ -1,7 +1,6 @@
 {
   "cli": { 
-    "appVersionSource": "remote",
-    "appDir": "frontend"
+    "appVersionSource": "remote"
   },
   "build": {
     "base": {

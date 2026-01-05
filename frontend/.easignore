@@ -1,0 +1,11 @@
+# Ignore node_modules
+node_modules/
+
+# Ignore .yarn cache
+.yarn/
+
+# Ignore build outputs
+dist/
+.expo/
+web-build/
+
