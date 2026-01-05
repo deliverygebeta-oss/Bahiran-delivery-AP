@@ -1,16 +1,13 @@
 {
   "expo": {
     "name": "Bahiran Delivery",
-    "slug": "Bahiran_Delivery",
+    "slug": "Ethiopian_Recipe_Share",
     "version": "1.0.2",
-
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "bahirandelivery",
     "userInterfaceStyle": "automatic",
-
     "newArchEnabled": true,
-
     "ios": {
       "supportsTablet": true,
       "buildNumber": "2",
@@ -19,32 +16,28 @@
         "NSLocationAlwaysAndWhenInUseUsageDescription": "This app needs access to your location during active deliveries."
       }
     },
-
     "android": {
       "package": "com.anonymous.Bahiran_Delivery",
       "autoIncrement": true,
       "edgeToEdgeEnabled": true,
-
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/icon.png",
         "backgroundColor": "#663104"
       },
-
       "permissions": [
         "ACCESS_COARSE_LOCATION",
-        "ACCESS_FINE_LOCATION"
+        "ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
       ]
     },
-
     "web": {
       "bundler": "metro",
       "output": "static",
       "favicon": "./assets/images/icon.png"
     },
-
     "plugins": [
       "expo-router",
-
       [
         "expo-splash-screen",
         {
@@ -54,7 +47,6 @@
           "backgroundColor": "#ffffff"
         }
       ],
-
       [
         "expo-location",
         {
@@ -62,11 +54,9 @@
         }
       ]
     ],
-
     "experiments": {
       "typedRoutes": true
     },
-
     "extra": {
       "router": {},
       "eas": {
