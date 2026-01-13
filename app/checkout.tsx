@@ -274,7 +274,7 @@ export default function CheckoutScreen() {
   };
 
   const apiDeliveryFee = getAPIDeliveryFee();
-  const total = getCartTotal() + tip + apiDeliveryFee + ((serviceType === "dine-in" || serviceType === "pickup") ? serviceFee : 0);
+  const total = getCartTotal() + (APIDeliveryFee ? APIDeliveryFee?.vatpercent * 100 : 0) + tip + apiDeliveryFee + ((serviceType === "dine-in" || serviceType === "pickup") ? serviceFee : 0);
 
   // const restaurant = restaurants.find((r) => r.id === restaurantId);
 
@@ -1413,11 +1413,18 @@ export default function CheckoutScreen() {
               </View>
               
               <View style={styles.summaryRow}>
-                <Text style={styles.summaryLabel}>Tax {APIDeliveryFee?.vatpercent ? (APIDeliveryFee?.vatpercent * 100).toFixed(0) : "15"}%</Text>
+                <Text style={styles.summaryLabel}>Tax {APIDeliveryFee?.vatpercent ? (APIDeliveryFee?.vatpercent * 100).toFixed(0) : "0"}%</Text>
                 <Text style={styles.summaryValue}>{APIDeliveryFee?.vatpercent ? (subtotal * APIDeliveryFee?.vatpercent).toFixed(2) : (subtotal * 0.15).toFixed(2)} Birr</Text>
               </View>
               <View style={styles.summaryRow}>
+                {
+                  (serviceType == "delivery" || serviceType == "gift")?
                 <Text style={styles.summaryLabel}>Bahiran service fee {APIDeliveryFee?.bahranCommisonPercent ? (APIDeliveryFee?.bahranCommisonPercent * 100).toFixed(0) : "0"}%</Text>
+                
+              :
+              <Text style={styles.summaryLabel}>Bahiran service fee 0%</Text>
+
+              }
                 <Text style={styles.summaryValue}></Text>
               </View>
               <View style={styles.summaryDivider} />

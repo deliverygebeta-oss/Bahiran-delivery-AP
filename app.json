@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Bahiran Delivery",
-    "slug": "Ethiopian_Recipe_Share",
+    "slug": "bahiran-delivery",
     "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -17,7 +17,12 @@
       }
     },
     "android": {
-      "package": "com.anonymous.Ethiopian_Recipe_Share",
+      "package": "com.anonymous.Bahiran_Delivery",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyBOsS7EPGOzYax9pbC_C9pYFEZHijM7EI0"
+        }
+      },
       "autoIncrement": true,
       "edgeToEdgeEnabled": true,
       "adaptiveIcon": {
@@ -60,8 +65,9 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "18449a7c-5d7d-4904-b43c-8b3d9a73a7d4"
+        "projectId": "007af574-8028-4204-ab05-a8e732c33945"
       }
-    }
+    },
+    "owner": "estifff"
   }
 }
