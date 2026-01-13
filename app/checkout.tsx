@@ -274,8 +274,8 @@ export default function CheckoutScreen() {
   };
 
   const apiDeliveryFee = getAPIDeliveryFee();
-  const total = getCartTotal() + (APIDeliveryFee ? APIDeliveryFee?.vatpercent * 100 : 0) + tip + apiDeliveryFee + ((serviceType === "dine-in" || serviceType === "pickup") ? serviceFee : 0);
-
+  const total = getCartTotal() + (APIDeliveryFee?.vatpercent ? (subtotal * (APIDeliveryFee?.vatpercent)) : 0) + tip + apiDeliveryFee + ((serviceType === "dine-in" || serviceType === "pickup") ? serviceFee : 0);
+  console.log('000000000000000000000000000', APIDeliveryFee);
   // const restaurant = restaurants.find((r) => r.id === restaurantId);
 
   // Function to get current location
