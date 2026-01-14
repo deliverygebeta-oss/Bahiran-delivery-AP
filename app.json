@@ -11,11 +11,19 @@
     "ios": {
       "bundleIdentifier": "com.anonymous.BahiranDelivery",
       "supportsTablet": true,
-      "buildNumber": "2",
+      "buildNumber": "3",
+      "config": {
+        "googleMapsApiKey": "AIzaSyBOsS7EPGOzYax9pbC_C9pYFEZHijM7EI0"
+      },
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "This app needs access to your location to show nearby restaurants and calculate delivery distances.",
-        "NSLocationAlwaysAndWhenInUseUsageDescription": "This app needs access to your location during active deliveries.",
-        "ITSAppUsesNonExemptEncryption": false
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "This app needs access to your location during active deliveries for real-time tracking.",
+        "ITSAppUsesNonExemptEncryption": false,
+        "UIBackgroundModes": [
+          "location",
+          "fetch",
+          "remote-notification"
+        ]
       }
     },
     "android": {
@@ -25,7 +33,6 @@
           "apiKey": "AIzaSyBOsS7EPGOzYax9pbC_C9pYFEZHijM7EI0"
         }
       },
-      "autoIncrement": true,
       "edgeToEdgeEnabled": true,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/icon.png",
@@ -57,7 +64,11 @@
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "Allow Bahiran Delivery to access your location to enable delivery tracking and navigation."
+          "locationAlwaysAndWhenInUsePermission": "Allow Bahiran Delivery to access your location to enable delivery tracking and navigation.",
+          "locationAlwaysPermission": "Allow Bahiran Delivery to use your location in the background for real-time delivery tracking.",
+          "locationWhenInUsePermission": "Allow Bahiran Delivery to use your location for navigation and delivery tracking.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
         }
       ]
     ],
