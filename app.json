@@ -9,11 +9,13 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
+      "bundleIdentifier": "com.anonymous.BahiranDelivery",
       "supportsTablet": true,
       "buildNumber": "2",
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "This app needs access to your location to show nearby restaurants and calculate delivery distances.",
-        "NSLocationAlwaysAndWhenInUseUsageDescription": "This app needs access to your location during active deliveries."
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "This app needs access to your location during active deliveries.",
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
@@ -65,9 +67,8 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "007af574-8028-4204-ab05-a8e732c33945"
+        "projectId": "d6e1f702-7949-4443-bc8d-1eb1fa385b5e"
       }
-    },
-    "owner": "estifff"
+    }
   }
 }
