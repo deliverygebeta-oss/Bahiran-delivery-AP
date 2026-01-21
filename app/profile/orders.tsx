@@ -21,7 +21,6 @@ import {
   RefreshControl,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-import TrackingMap from "./TrackingMap";
 
 
 
@@ -34,9 +33,6 @@ export default function OrdersScreen() {
   
   const [orders, setOrders] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [trackingOrderId, setTrackingOrderId] = useState<string | null>(null);
-  const [fullScreenOrderId, setFullScreenOrderId] = useState<string | null>(null);
-  const [disconnectToIo, setDisconnectToIo] = useState(false);
   const [qrModalData, setQrModalData] = useState<{
     orderCode: string;
     verificationCode: string;
@@ -51,10 +47,6 @@ export default function OrdersScreen() {
   const headerAnim = useRef(new Animated.Value(0)).current;
   const ordersAnim = useRef(new Animated.Value(0)).current;
   const { width } = Dimensions.get('window');
-
-  const currentOrder = trackingOrderId 
-    ? orders.find(o => o.orderCode === trackingOrderId || o._id === trackingOrderId) 
-    : null;
 
   // Extracted fetchOrders so it can be reused in interval
   const fetchOrders = async (showLoading = true) => {
@@ -148,14 +140,6 @@ export default function OrdersScreen() {
 
   const handleViewOrder = (id: string) => {
     router.push(`/order/${id}`);
-  };
-
-  const handleTrackDelivery = (id: string) => {
-    setTrackingOrderId(trackingOrderId === id ? null : id);
-  };
-
-  const handleFullScreen = (id: string) => {
-    setFullScreenOrderId(id);
   };
 
   const normaliseStatus = (status: string) =>
@@ -653,105 +637,12 @@ export default function OrdersScreen() {
                             </View>
                           </View>
 
-                          {/* Track Delivery Button */}
-                          {["delivering","cooked", "out-for-delivery"].includes(statusKey) && (
-                            <View style={styles.actionContainer}>
-                              <TouchableOpacity
-                                style={styles.trackButton}
-                                onPress={() => {handleTrackDelivery(orderId); trackingOrderId === orderId ? setDisconnectToIo(!disconnectToIo) :null}}
-                                activeOpacity={0.9}
-                              >
-                                <LinearGradient
-                                  colors={["#F59E0B", "#D97706"]}
-                                  start={{ x: 0, y: 0 }}
-                                  end={{ x: 1, y: 0 }}
-                                  style={styles.trackButtonGradient}
-                                >
-                                  <Text style={styles.trackButtonText}>
-                                    {trackingOrderId === orderId ? "Hide Map" : "Track Delivery"}
-                                  </Text>
-                                  {trackingOrderId === orderId ? (
-                                    <ChevronUp size={18} color="#FFFFFF" />
-                                  ) : (
-                                    <ChevronDown size={18} color="#FFFFFF" />
-                                  )}
-                                </LinearGradient>
-                              </TouchableOpacity>
-                            </View>
-                          )}
-
-                          {/* Inline Map View */}
-                          {trackingOrderId === orderId && user?.token && user?._id && (
-                            <View style={styles.inlineMapContainer}>
-                              <View style={styles.inlineMapWrapper}>
-                                <TrackingMap 
-                                  orderId={orderId}
-                                  disconnectToIo={disconnectToIo}
-                                  setDisconnectToIo={setDisconnectToIo}
-                                />
-                              </View>
-                              <TouchableOpacity
-                                style={styles.fullScreenButton}
-                                onPress={() => handleFullScreen(orderId)}
-                                activeOpacity={0.9}
-                              >
-                                <LinearGradient
-                                  colors={["#3B82F6", "#2563EB"]}
-                                  start={{ x: 0, y: 0 }}
-                                  end={{ x: 1, y: 0 }}
-                                  style={styles.fullScreenButtonGradient}
-                                >
-                  <Text style={styles.fullScreenButtonIcon}>🔍</Text>
-                                  <Text style={styles.fullScreenButtonText}>
-                                    View Full Screen
-                                  </Text>
-                                </LinearGradient>
-                              </TouchableOpacity>
-                            </View>
-                          )}
                         </View>
                       </View>
                     </Animated.View>
                 );
               })}
           </View>
-        )}
-
-        {fullScreenOrderId && user?.token && user?._id && (
-          <Modal
-            visible={true}
-            animationType="slide"
-            transparent={false}
-            onRequestClose={() => setFullScreenOrderId(null)}
-          >
-            <View style={styles.modalContainer}>
-              <LinearGradient
-                colors={["#FFFFFF", "#F8F9FA"]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                style={styles.modalHeader}
-              >
-                <View style={styles.modalHeaderContent}>
-                  <Text style={styles.modalTitle}>
-                    Tracking Delivery 
-                  </Text>
-                  <TouchableOpacity
-                    onPress={() => setFullScreenOrderId(null)}
-                    style={styles.closeButtonContainer}
-                  >
-                    <X size={24} color="#6B7280" />
-                  </TouchableOpacity>
-                </View>
-              </LinearGradient>
-              <View style={styles.modalBody}>
-                <TrackingMap 
-                  orderId={fullScreenOrderId || ""}
-                  disconnectToIo={disconnectToIo}
-                  setDisconnectToIo={setDisconnectToIo}
-                />
-              </View>
-            </View>
-          </Modal>
         )}
 
         {qrModalData && (
@@ -1126,52 +1017,6 @@ const styles = StyleSheet.create({
     marginTop: 16,
     alignItems: 'flex-end',
   },
-  trackButton: {
-    borderRadius: 12,
-    overflow: 'hidden',
-    elevation: 4,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-  },
-  trackButtonGradient: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-  },
-  trackButtonText: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: colors.white,
-    marginRight: 8,
-  },
-  modalContainer: {
-    flex: 1,
-  },
-  modalHeader: {
-    paddingHorizontal: 20,
-    paddingVertical: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
-  },
-  modalHeaderContent: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  modalTitle: {
-    ...typography.heading3,
-    color: colors.black,
-    fontWeight: '600',
-  },
-  closeButtonContainer: {
-    padding: 4,
-  },
-  modalBody: {
-    flex: 1,
-  },
   qrModalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',
@@ -1234,44 +1079,5 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '600',
     color: colors.white,
-  },
-  inlineMapContainer: {
-    marginTop: 16,
-    borderRadius: 12,
-    overflow: 'hidden',
-    backgroundColor: '#F3F4F6',
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-  },
-  inlineMapWrapper: {
-    height: 250,
-    borderRadius: 12,
-    overflow: 'hidden',
-  },
-  fullScreenButton: {
-    margin: 12,
-    borderRadius: 8,
-    overflow: 'hidden',
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-  },
-  fullScreenButtonGradient: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-  },
-  fullScreenButtonText: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: colors.white,
-    marginLeft: 8,
-  },
-  fullScreenButtonIcon: {
-    fontSize: 16,
   },
 });

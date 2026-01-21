@@ -76,11 +76,6 @@ export default function OrderDetailScreen() {
     }
   };
   
-  const handleViewMap = () => {
-    // Use replace so Home / previous screen isn't left in navigation stack
-    router.replace(`/delivery-tracking/${order?.id}`);
-  };
-  
   if (!order || !restaurant) {
     return (
       <View style={styles.notFound}>

@@ -11,6 +11,7 @@ import {
 import { FontAwesome } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useCartStore } from '../store/cartStore';
+import { useAuthStore } from '../store/useAuthStore';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import colors from '@/constants/colors';
@@ -18,6 +19,7 @@ import colors from '@/constants/colors';
 export default function CartScreen() {
   const router = useRouter();
   const { getCartItems, removeFromCart, updateQuantity, clearCart } = useCartStore();
+  const { isAuthenticated, user } = useAuthStore();
   const cartItems = getCartItems();
   console.log(cartItems)
   const insets = useSafeAreaInsets();
@@ -27,6 +29,25 @@ export default function CartScreen() {
 
   const RouteToCheckout = () => {
     if (cartItems.length === 0) return;
+    
+    // Check if user is authenticated before proceeding to checkout
+    if (!isAuthenticated || !user) {
+      Alert.alert(
+        'Login Required',
+        'Please login to place an order. You can continue browsing as a guest.',
+        [
+          {
+            text: 'Cancel',
+            style: 'cancel'
+          },
+          {
+            text: 'Login',
+            onPress: () => router.push('/(auth)/login')
+          }
+        ]
+      );
+      return;
+    }
     
     // Check if all items are from the same restaurant
     const uniqueRestaurantIds = new Set(cartItems.map(item => item.restaurantId));

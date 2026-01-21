@@ -16,6 +16,7 @@ export const ENDPOINTS = {
   
   // Profile
   UPDATE_PROFILE: "/users/updateMe",
+  DELETE_ACCOUNT: "/users/deleteMe",
   
   // Addresses
   MY_ADDRESSES: "/users/myAddresses",

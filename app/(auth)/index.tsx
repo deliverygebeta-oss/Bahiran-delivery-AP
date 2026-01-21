@@ -92,11 +92,12 @@ export default function WelcomeScreen() {
  
   const handleGetStarted = () => {
      router.push("/(auth)/login");
-      // router.replace("/(tabs)");
   };
- 
- 
- 
+
+  const handleContinueAsGuest = () => {
+    router.replace("/(tabs)");
+  };
+
   const handleSkip = () => {
     router.push("/(auth)/login");
   };
@@ -287,9 +288,16 @@ export default function WelcomeScreen() {
                 >
                   <Text style={styles.getStartedButtonText}>Get Started</Text>
                 </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.guestButton}
+                  onPress={handleContinueAsGuest}
+                  activeOpacity={0.8}
+                >
+                  <Text style={styles.guestButtonText}>Continue as Guest</Text>
+                </TouchableOpacity>
                 </>
               )}
- 
+
             </View>
           </Animated.View>
         </ScrollView>
@@ -495,6 +503,27 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     textAlign: 'center',
     textAlignVertical: 'center',
+  },
+  guestButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 16,
+    paddingHorizontal: 32,
+    borderRadius: 16,
+    backgroundColor: 'transparent',
+    borderWidth: 2,
+    borderColor: colors.white,
+    gap: 8,
+    marginTop: 12,
+  },
+  guestButtonText: {
+    color: colors.white,
+    fontSize: 16,
+    fontWeight: "600",
+    textShadowColor: 'rgba(0, 0, 0, 0.6)',
+    textShadowOffset: { width: 1, height: 1 },
+    textShadowRadius: 2,
   },
   featureCard: {
     backgroundColor: 'rgba(255, 255, 255, 0.1)',

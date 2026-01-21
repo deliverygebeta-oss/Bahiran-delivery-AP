@@ -1,17 +1,16 @@
 import colors from "@/constants/colors";
 import typography from "@/constants/typography";
-import { useAuthStore } from "@/store/authStore";
+import { useAuthStore as useAuthStoreOld } from "@/store/authStore";
+import { useAuthStore } from "@/store/useAuthStore";
 import { useRouter } from "expo-router";
 import {
   ChevronRight,
   Clock,
-  FileText,
   Globe,
-  HelpCircle,
   Lock,
   LogOut,
-  Moon,
   Settings,
+  Trash2,
 } from "lucide-react-native";
 import React, { useEffect, useState } from "react";
 import {
@@ -25,13 +24,16 @@ import {
   TouchableOpacity,
   View,
   Animated,
-  Dimensions
+  Dimensions,
+  ActivityIndicator,
 } from "react-native";
 
 export default function SettingsScreen() {
   const router = useRouter();
-  const { logout } = useAuthStore();
+  const { logout: logoutOld } = useAuthStoreOld();
+  const { logout, user } = useAuthStore();
   const [isLoading, setIsLoading] = useState(true);
+  const [isDeletingAccount, setIsDeletingAccount] = useState(false);
   const [showLockTimeoutModal, setShowLockTimeoutModal] = useState(false);
   const [settings, setSettings] = useState({
     notifications: true,
@@ -76,6 +78,70 @@ export default function SettingsScreen() {
         },
       ]
     );
+  };
+
+  const handleDeleteAccount = () => {
+    Alert.alert(
+      "Delete Account",
+      "Are you sure you want to permanently delete your account? This action cannot be undone. All your data including order history, saved addresses, and profile information will be permanently removed.",
+      [
+        {
+          text: "Cancel",
+          style: "cancel",
+        },
+        {
+          text: "Delete Account",
+          style: "destructive",
+          onPress: confirmDeleteAccount,
+        },
+      ]
+    );
+  };
+
+  const confirmDeleteAccount = async () => {
+    if (!user?.token) {
+      Alert.alert("Error", "User session not found. Please login again.");
+      return;
+    }
+
+    setIsDeletingAccount(true);
+    
+    try {
+      const response = await fetch('https://api.bahirandelivery.cloud/api/v1/users/deleteMe', {
+        method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${user.token}`,
+          'Content-Type': 'application/json',
+        },
+      });
+
+      if (response.ok) {
+        Alert.alert(
+          "Account Deleted",
+          "Your account has been successfully deleted. We're sorry to see you go!",
+          [
+            {
+              text: "OK",
+              onPress: () => {
+                logout();
+                router.replace("/(auth)");
+              },
+            },
+          ]
+        );
+      } else {
+        const errorData = await response.json().catch(() => null);
+        throw new Error(errorData?.message || 'Failed to delete account');
+      }
+    } catch (error: any) {
+      console.error('Delete account error:', error);
+      Alert.alert(
+        "Error",
+        error.message || "Failed to delete account. Please try again or contact support."
+      );
+    } finally {
+      setIsDeletingAccount(false);
+    }
   };
 
   const handleLanguageSelect = () => {
@@ -184,8 +250,7 @@ export default function SettingsScreen() {
               
               <View style={styles.settingItem}>
                 <View style={styles.settingInfo}>
-                  <Moon size={20} color={colors.text} style={styles.settingIcon} />
-                  <Text style={styles.settingText}>Dark Mode</Text>
+                  <Text style={styles.settingText}>🌙 Dark Mode</Text>
                 </View>
                 <Switch
                   value={settings.darkMode}
@@ -264,8 +329,7 @@ export default function SettingsScreen() {
                 onPress={handleTermsAndConditions}
               >
                 <View style={styles.settingInfo}>
-                  <FileText size={20} color={colors.text} style={styles.settingIcon} />
-                  <Text style={styles.settingText}>Terms of Service</Text>
+                  <Text style={styles.settingText}>📄 Terms of Service</Text>
                 </View>
                 <ChevronRight size={16} color={colors.lightText} />
               </TouchableOpacity>
@@ -279,8 +343,7 @@ export default function SettingsScreen() {
                 onPress={handleHelpCenter}
               >
                 <View style={styles.settingInfo}>
-                  <HelpCircle size={20} color={colors.text} style={styles.settingIcon} />
-                  <Text style={styles.settingText}>Help Center</Text>
+                  <Text style={styles.settingText}>❓ Help Center</Text>
                 </View>
                 <ChevronRight size={16} color={colors.lightText} />
               </TouchableOpacity>
@@ -300,9 +363,25 @@ export default function SettingsScreen() {
             <TouchableOpacity
               style={styles.logoutButton}
               onPress={handleLogout}
+              disabled={isDeletingAccount}
             >
               <LogOut size={20} color={colors.error} style={styles.logoutIcon} />
               <Text style={styles.logoutText}>Logout</Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity
+              style={styles.deleteAccountButton}
+              onPress={handleDeleteAccount}
+              disabled={isDeletingAccount}
+            >
+              {isDeletingAccount ? (
+                <ActivityIndicator size="small" color="#DC2626" />
+              ) : (
+                <>
+                  <Trash2 size={20} color="#DC2626" style={styles.deleteIcon} />
+                  <Text style={styles.deleteAccountText}>Delete Account</Text>
+                </>
+              )}
             </TouchableOpacity>
             
             <Text style={styles.versionText}>Version 1.0.0</Text>
@@ -468,7 +547,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.error + "10",
     paddingVertical: 16,
     borderRadius: 8,
-    marginBottom: 24,
+    marginBottom: 16,
   },
   logoutIcon: {
     marginRight: 8,
@@ -476,6 +555,25 @@ const styles = StyleSheet.create({
   logoutText: {
     ...typography.body,
     color: colors.error,
+    fontWeight: "600",
+  },
+  deleteAccountButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#FEE2E2",
+    paddingVertical: 16,
+    borderRadius: 8,
+    marginBottom: 24,
+    borderWidth: 1,
+    borderColor: "#FCA5A5",
+  },
+  deleteIcon: {
+    marginRight: 8,
+  },
+  deleteAccountText: {
+    ...typography.body,
+    color: "#DC2626",
     fontWeight: "600",
   },
   versionText: {

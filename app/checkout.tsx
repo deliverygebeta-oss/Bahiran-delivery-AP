@@ -70,7 +70,28 @@ export default function CheckoutScreen() {
     clearCart,
   } = useCartStore();
   console.log("rrrrrrrrrrrrr", restaurantId)
-  const { user } = useAuthStore();
+  const { user, isAuthenticated } = useAuthStore();
+
+  // Authentication guard - redirect to login if not authenticated
+  useEffect(() => {
+    if (!isAuthenticated || !user) {
+      Alert.alert(
+        'Login Required',
+        'You need to login to place an order. Please login to continue.',
+        [
+          {
+            text: 'Login',
+            onPress: () => router.replace('/(auth)/login')
+          },
+          {
+            text: 'Cancel',
+            style: 'cancel',
+            onPress: () => router.back()
+          }
+        ]
+      );
+    }
+  }, [isAuthenticated, user]);
 
   const scrollViewRef = useRef<ScrollView | null>(null);
   const sectionPositions = useRef<Record<SectionKey, number | null>>({
